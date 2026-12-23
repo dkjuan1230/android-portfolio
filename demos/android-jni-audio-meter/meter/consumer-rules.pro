@@ -1,0 +1,1 @@
+-keep class dev.dkjuan1230.jnimeter.AudioMeter { native <methods>; }

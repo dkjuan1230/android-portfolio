@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(audio_meter LANGUAGES CXX)
+add_library(audio_meter SHARED audio_meter.cpp)
+target_compile_features(audio_meter PRIVATE cxx_std_17)
+target_compile_options(audio_meter PRIVATE -Wall -Wextra)

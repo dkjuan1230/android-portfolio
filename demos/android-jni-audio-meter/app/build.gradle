@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'dev.dkjuan1230.jnimeter.demo'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'dev.dkjuan1230.jnimeter.demo'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+}
+
+dependencies {
+    implementation project(':meter')
+}
