@@ -1,91 +1,99 @@
-# ささき あきな | Android Portfolio
+# Android Portfolio
 
-[English](#english) · [日本語](#日本語) · [中文说明 · Android 作品导航](#中文说明)
+[English](#english) · [日本語](#日本語) · [中文说明](#中文说明)
 
 ## English
 
-Senior Android developer with over 10 years of native Android development experience in Kotlin and Java. My work includes automotive HMI, Android SDK development, JNI integration, and commercial Android applications.
+I’m an Android developer with 10+ years of experience in Kotlin and Java. Start with two public applications, then explore my role in commercial products.
 
-## Public projects
+### Public applications
 
-**Start with [three Kotlin/JVM simulations](demos/android-state-examples).** Run the [checks](demos/android-state-examples/Checks.kt) locally with JDK 17 and Kotlin. These independent examples use synthetic events. The professional experience below describes my role on production teams.
+#### [AutoStep · Android workshop records](https://github.com/dkjuan1230/android-vehicle-maintenance)
 
-| Project | What it demonstrates |
+**What if the third photo fails?** [The recording flow](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/TaskSubmission.kt#L28-L60) saves each local path and remote URL as the upload finishes. A retry keeps mappings for files that still exist. Registering the final record is a separate operation.
+
+- [Timer](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/StepTimer.kt) → [Submission snapshot](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/TaskSnapshot.kt) → [Five JUnit tests](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/test/java/com/dhst/autostep/manager/RecordingTest.kt#L9-L82). I ran these five tests on the JVM. They cover pause and resume, stale callbacks, snapshot isolation, missing images and sync metadata.
+- [Failed upload and draft recovery test](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/test/java/com/dhst/autostep/DraftRecoveryTest.kt#L79-L102) and [speech callback handling](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/vendor/java/com/dhst/autostep/util/VoiceRecognizer.kt#L308-L350) are additional code paths to inspect. The five tests above do not exercise live uploads or speech recognition. Those require a compatible backend or vendor SDK.
+
+#### [In-vehicle manual · multilingual WebView](https://github.com/dkjuan1230/android-automotive-manual)
+
+**What if two sections share a title?** [Search returns the HTML path](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/multilanguage/SearchActivity.java#L1334-L1344) when available. [The activity selects the navigation method](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/multilanguage/MainActivity.java#L900-L922), falling back to the title only when the path is missing. [The manual fragment](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/manual/fragment/UserManualFragment.java#L545-L610) coordinates selection and page loading. The public build includes sample content.
+
+Also available · [iOS workshop recorder](https://github.com/dkjuan1230/ios-vehicle-maintenance) · [Technical illustration editor](https://github.com/dkjuan1230/technical-illustration-tool)
+
+### Commercial case studies
+
+These are accounts of my own work on larger teams. The workflow diagrams are simplified reconstructions. Client source, production assets and user data are excluded.
+
+| Case | My contribution |
 | --- | --- |
-| [Device sync, vehicle settings and payment callbacks](demos/android-state-examples) | Replayed readings, late responses and a payment timeout, with executable checks. |
-| [Android JNI Audio Meter](demos/android-jni-audio-meter) | A Kotlin Android library and C++ JNI bridge that measure peak and RMS levels from generated PCM16 samples. |
-| [Android Workshop Recorder](https://github.com/dkjuan1230/android-vehicle-maintenance) | Repair step timers, photo capture, Room drafts, and submission recovery. |
-| [In-Vehicle Android Manual](https://github.com/dkjuan1230/android-automotive-manual) | Multilingual navigation, search, WebView content, and video playback. |
-| [Android WebView Lab](https://github.com/dkjuan1230/android-webview-lab) | Offline examples for investigating blank WebView screens and comparing rendering callbacks. |
-| [Offline Android Work Orders](https://github.com/dkjuan1230/android-offline-work-orders) | Automatic retries with Kotlin, Room and WorkManager, alongside a manual Java and SQLite simulation of a lost acknowledgement. |
+| [Reading pen integration](case-studies/reading-pen.md) | Bluetooth reconnection, Wi-Fi setup, MQTT, firmware update flows, audio and content management. Shared phone and tablet logic. |
+| [Interactive learning games](case-studies/game-audio.md) | Recording, level checks, playback, AMR conversion, speech API requests, JavaScript callbacks and cached course resources. |
+| [Health device integration](case-studies/health-devices.md) | Built screens for blood pressure, pulse wave and ECG devices and wearables. Integrated an SDK supplied by another team to display and submit readings. |
 
-[Related iOS app](https://github.com/dkjuan1230/ios-vehicle-maintenance) · [Illustration editor](https://github.com/dkjuan1230/technical-illustration-tool)
+### Other professional work
 
-## Selected professional work
+- **Automotive HMI** · Contributed to Android interface design and investigated WebView crashes and rendering on constrained hardware.
+- **Push-to-talk and payment SDKs** · Worked on Android SDK and JNI wrappers for push-to-talk. Owned the Android payment module in a team project, including provider integration and backend communication.
+- **Application delivery** · Independently implemented Android clients for delivery, real estate and health management products with backend engineers. Maintained a financial app and fixed defects reported by customers.
+- **Multi-screen controls** · Implemented connectivity, command transmission and remote control on Android.
 
-- **Connected health devices.** Implemented Android connectivity over Bluetooth and Wi-Fi, synchronized heart rate, respiration and blood pressure readings, and uploaded them for clinician review.
-- **Financial app maintenance.** Investigated customer reports and fixed Android defects after release.
-- **Automotive HMI.** Worked on in-vehicle human–machine interaction and underlying Android design.
-- **Push-to-talk Android SDK.** Worked on the Android SDK and JNI wrappers for interaction with the native layer.
-- **Android payment SDK.** Independently implemented the Android side, integrating and wrapping third-party payment SDKs, communicating with backend services, storing data locally, and submitting payment information through the integrated channels.
-- **Commercial Android clients.** Independently implemented Android clients in delivery, real estate, and health management, working with backend developers on integration.
-- **Multi-screen device control.** Implemented Bluetooth and Wi-Fi connectivity, signal transmission, and device controls on Android.
-- **Interactive education.** Contributed to voice hardware integration and user interaction modules.
+### Independent experiments
 
----
+[JNI audio meter](https://github.com/dkjuan1230/android-portfolio/tree/main/demos/android-jni-audio-meter) · [WebView rendering](https://github.com/dkjuan1230/android-webview-lab) · [Offline work orders](https://github.com/dkjuan1230/android-offline-work-orders) · [Kotlin state simulations](https://github.com/dkjuan1230/android-portfolio/tree/main/demos/android-state-examples)
+
+These experiments use sample inputs and illustrate isolated behaviors. They do not contain the commercial implementations.
 
 ## 日本語
 
-Kotlin と Java を中心に、Android ネイティブアプリの開発に10年以上携わってきました。車載 HMI、Android 向け SDK、JNI によるネイティブ連携、業務アプリの開発経験があります。
+### 公開アプリとコードの読み方
 
-### 公開プロジェクト
+**[整備記録アプリ](https://github.com/dkjuan1230/android-vehicle-maintenance#日本語)**　3枚目の送信が失敗した場合、[送信処理](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/TaskSubmission.kt#L28-L60)は保存済みのパスと URL を照合し、元ファイルが残っている送信済みの写真をスキップします。作業記録全体の登録は別の処理です。
 
-| プロジェクト | 確認できること |
-| --- | --- |
-| [機器同期・車載設定・決済処理](demos/android-state-examples#日本語) | Kotlin/JVM の独立した模擬例。重複データ、古い応答、タイムアウトを実機や実取引なしで確認できます。 |
-| [オフライン作業指示](https://github.com/dkjuan1230/android-offline-work-orders#日本語) | 完了通知の応答が届かないとき、Kotlin の自動再送と Java の手動再送で二重登録を防ぐ仕組み |
-| [WebView の表示検証](https://github.com/dkjuan1230/android-webview-lab#日本語) | 読み込み完了後も画面が空白になる原因の切り分け |
-| [車載電子マニュアル](https://github.com/dkjuan1230/android-automotive-manual#日本語) | 同名の見出しを区別し、検索結果と目次、表示ページを一致させる処理 |
-| [整備作業の記録](https://github.com/dkjuan1230/android-vehicle-maintenance#日本語) | 工程ごとの計測、Room への下書き保存、写真の送信再開 |
-| [JNI 音声レベル計測](demos/android-jni-audio-meter#日本語) | Kotlin と C++ の間で PCM データと計測結果を受け渡す方法 |
+[タイマー](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/StepTimer.kt)と[送信用データのコピー](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/TaskSnapshot.kt)を確認し、[JUnit テスト5件](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/test/java/com/dhst/autostep/manager/RecordingTest.kt#L9-L82)を JVM 上で実行しました。計測の再開、古い通知、編集内容の分離、画像の欠落、同期情報を検証しています。[下書きの復旧テスト](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/test/java/com/dhst/autostep/DraftRecoveryTest.kt#L79-L102)と[音声認識のコールバック](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/vendor/java/com/dhst/autostep/util/VoiceRecognizer.kt#L308-L350)も参照できます。実際の送信や音声認識はこの5件の対象外です。
 
-[iOS 版の整備記録](https://github.com/dkjuan1230/ios-vehicle-maintenance#日本語) · [整備図の編集ツール](https://github.com/dkjuan1230/technical-illustration-tool#日本語)
+**[車載電子マニュアル](https://github.com/dkjuan1230/android-automotive-manual#日本語)**　同じ見出しがある場合、[検索結果](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/multilanguage/SearchActivity.java#L1334-L1344)の HTML パスを[画面遷移](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/multilanguage/MainActivity.java#L900-L922)で優先し、パスがない場合のみタイトルを使います。[目次と本文の同期](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/manual/fragment/UserManualFragment.java#L545-L610)も確認できます。公開版はサンプルコンテンツを使用しています。
 
-### 実務での担当範囲
+[iOS 版の整備記録](https://github.com/dkjuan1230/ios-vehicle-maintenance#日本語) · [整備図編集ツール](https://github.com/dkjuan1230/technical-illustration-tool#日本語)
 
-- 健康管理機器と Android 端末を Bluetooth・Wi-Fi で接続し、心拍数、呼吸、血圧のデータを同期して医師が確認できるようサーバーへ送信する処理を担当しました。
-- 金融アプリのリリース後、顧客から報告された Android の不具合を調査し、修正しました。
-- 車載 HMI と Android の基盤設計に参加し、マルチスクリーン制御では Bluetooth・Wi-Fi 接続、信号伝送、機器制御を実装しました。
-- トランシーバー向け Android SDK と JNI ラッパーの開発に携わりました。決済 SDK では外部 SDK の統合、サーバー通信、データ保存、決済リクエストの送信まで Android 側を単独で担当しました。
-- 配送、不動産、健康管理の各アプリで Android クライアントを単独で開発し、バックエンド担当者と結合テストを行いました。教育分野では音声機器との連携と対話機能を担当しました。
+### 業務での担当範囲
 
----
+業務用コードは非公開です。以下はチーム開発で私が担当した範囲をまとめたもので、図は説明用に描き直しました。
+
+- **[音声ペン](case-studies/reading-pen.md#日本語)**　Bluetooth 自動再接続、Wi-Fi 設定、MQTT、ファームウェア更新、音声・教材管理、タブレット対応を担当しました。
+- **[学習ゲーム](case-studies/game-audio.md#日本語)**　録音、音量検出、再生、AMR 変換、音声認識 API と JavaScript の連携、教材のキャッシュを実装しました。
+- **[健康測定機器](case-studies/health-devices.md#日本語)**　他部署が提供する SDK を組み込み、血圧計、脈波測定機器、長時間心電計、ウェアラブル機器の画面と測定値の送信処理を担当しました。
+
+このほか、車載 HMI の設計と WebView の不具合調査、通話 SDK の JNI 連携、Android 決済モジュール全体、複数画面の遠隔操作に携わりました。配送、不動産、健康管理の各 Android アプリを単独で実装し、金融アプリでは顧客から報告された不具合を修正しました。
+
+### 個人の技術検証
+
+[JNI 音声計測](https://github.com/dkjuan1230/android-portfolio/tree/main/demos/android-jni-audio-meter#日本語) · [WebView 表示検証](https://github.com/dkjuan1230/android-webview-lab#日本語) · [オフライン再送](https://github.com/dkjuan1230/android-offline-work-orders#日本語) · [Kotlin 模擬例](https://github.com/dkjuan1230/android-portfolio/tree/main/demos/android-state-examples#日本語)
 
 ## 中文说明
 
-我有十多年的原生 Android 开发经验，主要使用 Kotlin 和 Java，工作涉及车载人机交互（HMI）、SDK 开发、JNI 封装和商业应用交付。
+### 公开应用与代码导读
 
-### 按问题选项目
+**[Android 维修记录](https://github.com/dkjuan1230/android-vehicle-maintenance#中文说明)**　第三张照片上传失败时，[上传逻辑](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/TaskSubmission.kt#L28-L60)会保存已完成的本地路径与远端 URL。重试时只保留本地文件仍存在的映射，跳过已上传照片。整份记录的提交需要另外确认。
 
-| 你想了解什么？ | 先看哪个项目？ | 可以验证什么？ |
-| --- | --- | --- |
-| 设备重连、车载设置和支付超时如何处理？ | [三个 Kotlin 模拟示例](demos/android-state-examples#中文说明) | 在本地运行断言，验证读数去重、过期回调丢弃和交易状态查询。 |
-| 工单提交成功却没收到回执，再发一次会重复吗？ | [离线工单](https://github.com/dkjuan1230/android-offline-work-orders) | 对比 Kotlin 自动重试与 Java 手动重试，观察回执数量。 |
-| 网页加载完成，为什么屏幕还是空白？ | [WebView 排障实验](https://github.com/dkjuan1230/android-webview-lab) | 对比正常、控件隐藏和正文为空时的画面与回调。 |
-| 车载手册里有两个同名章节，搜索结果该跳到哪一页？ | [多语言车载手册](https://github.com/dkjuan1230/android-automotive-manual) | 跟踪搜索结果、目录选中项和 WebView 页面如何保持一致。 |
-| 维修照片传到一半失败，如何接着传？ | [Android 维修记录](https://github.com/dkjuan1230/android-vehicle-maintenance) | 查看分步计时、Room 草稿和逐张保存上传进度的实现。 |
-| Kotlin 怎样把音频样本交给 C++ 计算？ | [JNI 音频电平示例](demos/android-jni-audio-meter) | 用三组已知输入核对峰值和均方根，无需录音。 |
+从[计时器](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/StepTimer.kt)和[提交快照](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/main/java/com/dhst/autostep/manager/TaskSnapshot.kt)可以追到[五个 JUnit 测试](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/test/java/com/dhst/autostep/manager/RecordingTest.kt#L9-L82)。我在 JVM 上运行了这五项测试，覆盖暂停与恢复、过期回调、快照隔离、图片缺失和同步信息。另可查看[草稿恢复测试](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/test/java/com/dhst/autostep/DraftRecoveryTest.kt#L79-L102)和[语音识别回调](https://github.com/dkjuan1230/android-vehicle-maintenance/blob/c0b2a488ce1508546bbcbc537622072609856e12/app/src/vendor/java/com/dhst/autostep/util/VoiceRecognizer.kt#L308-L350)。这五个测试不覆盖真实上传或语音服务，联调需要兼容的后端或厂商 SDK。
 
-### 商业项目中的个人职责
+**[车载电子手册](https://github.com/dkjuan1230/android-automotive-manual#中文说明)**　两个章节同名时，[搜索页](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/multilanguage/SearchActivity.java#L1334-L1344)会尽量返回 HTML 路径，[主页](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/multilanguage/MainActivity.java#L900-L922)优先按路径跳转，缺少路径时才按标题定位。再看[目录选中与正文加载](https://github.com/dkjuan1230/android-automotive-manual/blob/557bd3079bc35e7312a8eef2f5f26de1f8d0295a/app/src/main/java/com/autolink/manual/fragment/UserManualFragment.java#L545-L610)。公开版使用示例内容。
 
-- **健康设备接入**　负责 Android 端的蓝牙和 Wi-Fi 连接，同步心率、呼吸、血压读数并上传服务器，供医生查看。
-- **金融应用维护**　上线后根据客户反馈定位并修复 Android 缺陷。
-- **车载与设备互联**：参与车载交互和 Android 应用设计。在多屏控制项目中实现蓝牙、Wi-Fi 连接、信号传输和设备控制。
-- **对讲与支付 SDK**：负责对讲产品的 Android SDK 和 JNI 封装。独立实现支付 SDK 的 Android 端，包括第三方渠道接入、后台交互、本地存储和支付请求提交。
-- **应用交付**：独立开发配送、房产和健康管理应用的 Android 客户端，与后端工程师联调。在互动教育项目中参与语音硬件接入和交互模块开发。
+[iOS 维修记录](https://github.com/dkjuan1230/ios-vehicle-maintenance#中文说明) · [技术插图编辑器](https://github.com/dkjuan1230/technical-illustration-tool#中文说明)
 
-表格链接指向公开作品。商业经历仅说明个人分工，公开示例使用的素材和运行环境可能与实际交付版本不同。
+### 商业项目与个人分工
 
-### 相关作品
+以下是我在团队中的实际职责。商业源码未公开，流程图为讲解重绘。
 
-[iOS 维修记录](https://github.com/dkjuan1230/ios-vehicle-maintenance) · [技术插图工具](https://github.com/dkjuan1230/technical-illustration-tool)
+- **[点读笔](case-studies/reading-pen.md#中文说明)**　蓝牙自动重连、Wi-Fi 配网、MQTT 消息、应用端固件升级、音频及资源管理、平板适配。
+- **[互动学习游戏](case-studies/game-audio.md#中文说明)**　录音、分贝检测、回放、AMR 转换、识别服务请求、JavaScript 回调和课程缓存。
+- **[健康设备](case-studies/health-devices.md#中文说明)**　调用其他部门提供的 SDK，负责血压计、脉搏波设备、动态心电记录仪、手表及手环的 Android 页面、读数展示和上报。
+
+其他经历包括车载 HMI 设计与 WebView 排障、对讲 SDK 与 JNI 封装、完整的 Android 支付模块和多屏遥控。我还独立开发过配送、房产与健康管理产品的 Android 客户端，并根据客户反馈修复金融应用上线后的缺陷。
+
+### 独立技术实验
+
+[JNI 音频电平](https://github.com/dkjuan1230/android-portfolio/tree/main/demos/android-jni-audio-meter#中文说明) · [WebView 白屏](https://github.com/dkjuan1230/android-webview-lab#中文说明) · [离线工单](https://github.com/dkjuan1230/android-offline-work-orders#中文说明) · [Kotlin 状态模拟](https://github.com/dkjuan1230/android-portfolio/tree/main/demos/android-state-examples#中文说明)
+
+这些实验用于单独验证技术问题，和商业项目的实现分开维护。
