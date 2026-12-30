@@ -1,12 +1,14 @@
 # Android JNI Audio Meter
 
-[中文说明 · JNI 音频电平计算](#中文说明)
+[English](#english) · [日本語](#日本語) · [中文说明 · JNI 音频电平计算](#中文说明)
+
+## English
 
 A small Kotlin and C++ project that demonstrates how an Android library passes PCM16 samples to native code and returns peak and RMS levels through JNI. The sample app generates its inputs locally and requires no microphone permission, account, or server.
 
 ## Run locally
 
-Open the repository in Android Studio with JDK 17. Install Android SDK Platform 35, NDK 27.0.12077973, and CMake 3.22.1 through SDK Manager, then run the **app** configuration on an Android API 24+ device or emulator.
+Open this sample directory in Android Studio with JDK 17. Install Android SDK Platform 35, NDK 27.0.12077973, and CMake 3.22.1 through SDK Manager, then run the **app** configuration on an Android API 24+ device or emulator.
 
 For a command-line build, use Gradle 8.11.1 and set the Android SDK location through `ANDROID_HOME` or Android Studio's generated `local.properties`:
 
@@ -27,6 +29,24 @@ gradle :app:assembleDebug
 - C++ reads the PCM16 array, normalizes samples by 32768, computes the two ratios, and releases the array with `JNI_ABORT` because it does not modify the input. The Kotlin-facing result uses linear amplitude ratios in the range 0–1.
 
 The JNI call is synchronous. The sample app passes only small buffers. A production app should measure larger buffers off the UI thread.
+
+---
+
+## 日本語
+
+Kotlin で生成した PCM16 のサンプルを JNI 経由で C++ に渡し、ピーク値と実効値（RMS）を画面に表示します。録音権限やアカウント、サーバーは不要です。
+
+### 実行と確認
+
+Android Studio でこのサンプルのディレクトリを開きます。JDK 17、Android SDK 35、NDK 27.0.12077973、CMake 3.22.1 を用意し、API 24 以上の端末またはエミュレーターで `app` を実行します。
+
+| 入力 | ピーク値 | 実効値 |
+| --- | ---: | ---: |
+| 無音 | 0.0000 | 0.0000 |
+| 振幅が最大値の半分の正弦波 | 0.5000 | 0.3536 |
+| PCM16 の最小値（−32768） | 1.0000 | 1.0000 |
+
+`meter` の C++ 側で各値を 32768 で割り、線形スケールで計算します。JNI 呼び出しは同期処理のため、長い音声を扱う場合はバックグラウンドスレッドで実行してください。
 
 ---
 

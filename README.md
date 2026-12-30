@@ -1,6 +1,8 @@
 # ささき あきな | Android Portfolio
 
-[中文说明 · Android 作品导航](#中文说明)
+[English](#english) · [日本語](#日本語) · [中文说明 · Android 作品导航](#中文说明)
+
+## English
 
 Senior Android developer with over 10 years of native Android development experience in Kotlin and Java. My work includes automotive HMI, Android SDK development, JNI integration, and commercial Android applications.
 
@@ -22,6 +24,28 @@ Senior Android developer with over 10 years of native Android development experi
 - **Commercial Android clients.** Independently implemented Android clients in delivery, real estate, and health management, working with backend developers on integration.
 - **Multi-screen device control.** Implemented Bluetooth and Wi-Fi connectivity, signal transmission, and device controls on Android.
 - **Interactive education.** Contributed to voice hardware integration and user interaction modules.
+
+---
+
+## 日本語
+
+Kotlin と Java を中心に、Android ネイティブアプリの開発に10年以上携わってきました。車載 HMI、Android 向け SDK、JNI によるネイティブ連携、業務アプリの開発経験があります。
+
+### 公開プロジェクト
+
+| プロジェクト | 確認できること |
+| --- | --- |
+| [オフライン作業指示](https://github.com/dkjuan1230/android-offline-work-orders#日本語) | 完了通知の応答が届かないとき、Kotlin の自動再送と Java の手動再送で二重登録を防ぐ仕組み |
+| [WebView の表示検証](https://github.com/dkjuan1230/android-webview-lab#日本語) | 読み込み完了後も画面が空白になる原因の切り分け |
+| [車載電子マニュアル](https://github.com/dkjuan1230/android-automotive-manual#日本語) | 同名の見出しを区別し、検索結果と目次、表示ページを一致させる処理 |
+| [整備作業の記録](https://github.com/dkjuan1230/android-vehicle-maintenance#日本語) | 工程ごとの計測、Room への下書き保存、写真の送信再開 |
+| [JNI 音声レベル計測](demos/android-jni-audio-meter#日本語) | Kotlin と C++ の間で PCM データと計測結果を受け渡す方法 |
+
+### 実務での担当範囲
+
+- 車載 HMI と Android の基盤設計に参加し、マルチスクリーン制御では Bluetooth・Wi-Fi 接続、信号伝送、機器制御を実装しました。
+- トランシーバー向け Android SDK と JNI ラッパーの開発に携わりました。決済 SDK では外部 SDK の統合、サーバー通信、データ保存、決済リクエストの送信まで Android 側を単独で担当しました。
+- 配送、不動産、健康管理の各アプリで Android クライアントを単独で開発し、バックエンド担当者と結合テストを行いました。教育分野では音声機器との連携と対話機能を担当しました。
 
 ---
 
